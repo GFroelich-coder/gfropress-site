@@ -3,15 +3,22 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0B0F18">
     <title>G-Fro Press</title>
     <meta name="description" content="G-Fro Press makes family-friendly puzzle books, journals, and games with care.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D9822B'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='system-ui,sans-serif' font-size='20' font-weight='700' fill='%231F2A44'%3EG%3C/text%3E%3C/svg%3E">
+    <meta property="og:image" content="https://gfroelich-coder.github.io/gfropress-site/assets/gfro-logo-512.png">
+    <link rel="icon" href="assets/gfro-logo-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/gfro-logo-192.png">
     <link rel="stylesheet" href="assets/site.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="wordmark" href="./"><span class="wordmark-accent">G-Fro</span> Press</a>
+      <a class="brand" href="./">
+        <img class="brand-logo" src="assets/gfro-logo-192.png" width="40" height="40" alt="G-Fro Press logo">
+        <span class="wordmark"><span class="wordmark-accent">G-Fro</span>&nbsp;Press</span>
+      </a>
       <nav class="nav" aria-label="Primary">
         <a href="./" aria-current="page">Home</a>
         <a href="https://gfrobooks.com/">Books</a>
@@ -21,6 +28,7 @@
     <main id="main">
       <section class="hero">
         <div class="wrap">
+          <img class="hero-logo" src="assets/gfro-logo-192.png" width="140" height="140" alt="G-Fro Press logo" loading="lazy">
           <h1>G-Fro Press</h1>
           <p class="tagline">Family-friendly puzzle books, journals, and games, made with care.</p>
         </div>
@@ -42,6 +50,88 @@
           </div>
         </div>
       </section>
+
+      <!--
+        BOOK CATALOG — edit this block to add or update titles.
+        Each imprint needs: medallion file, name, one-line description.
+        Each book needs: title, price, ASIN.
+        Amazon URL pattern: https://www.amazon.com/dp/ASIN
+      -->
+      <section class="imprints" aria-labelledby="imprints-heading">
+        <div class="wrap">
+          <h2 id="imprints-heading">Our imprints</h2>
+
+          <!-- Imprint: Back Deck Books -->
+          <section class="imprint" aria-labelledby="imprint-back-deck">
+            <div class="imprint-head">
+              <img class="imprint-logo" src="assets/back-deck-medallion-240.png" width="64" height="64" alt="Back Deck Books logo" loading="lazy">
+              <div>
+                <h3 id="imprint-back-deck">Back Deck Books</h3>
+                <p>Puzzle books for grown-ups who like a good challenge.</p>
+              </div>
+            </div>
+            <div class="book-grid">
+              <!-- Book: Old Man on the Recliner Puzzles: Sudoku | $12.99 | B0HXD4XDCY -->
+              <article class="book-card">
+                <h4>Old Man on the Recliner Puzzles: Sudoku</h4>
+                <p class="book-price">$12.99</p>
+                <a class="button" href="https://www.amazon.com/dp/B0HXD4XDCY" target="_blank" rel="noopener">View on Amazon</a>
+              </article>
+              <!-- Book: Old Man on the Recliner Puzzles: Sudoku 2 | $12.99 | B0HXZ1SBT2 -->
+              <article class="book-card">
+                <h4>Old Man on the Recliner Puzzles: Sudoku 2</h4>
+                <p class="book-price">$12.99</p>
+                <a class="button" href="https://www.amazon.com/dp/B0HXZ1SBT2" target="_blank" rel="noopener">View on Amazon</a>
+              </article>
+            </div>
+          </section>
+
+          <!-- Imprint: Firelight Press -->
+          <section class="imprint" aria-labelledby="imprint-firelight">
+            <div class="imprint-head">
+              <img class="imprint-logo" src="assets/firelight-press-bonfire-240.png" width="64" height="64" alt="Firelight Press logo" loading="lazy">
+              <div>
+                <h3 id="imprint-firelight">Firelight Press</h3>
+                <p>Guided journals and logbooks.</p>
+              </div>
+            </div>
+            <div class="book-grid">
+              <!-- Book: Sunday Mass & Scripture Companion | $12.99 | B0HXZDMH4X -->
+              <article class="book-card">
+                <h4>Sunday Mass &amp; Scripture Companion</h4>
+                <p class="book-price">$12.99</p>
+                <a class="button" href="https://www.amazon.com/dp/B0HXZDMH4X" target="_blank" rel="noopener">View on Amazon</a>
+              </article>
+            </div>
+          </section>
+
+          <!-- Imprint: Firefly Creek Books -->
+          <section class="imprint" aria-labelledby="imprint-firefly">
+            <div class="imprint-head">
+              <img class="imprint-logo" src="assets/firefly-creek-medallion-240.png" width="64" height="64" alt="Firefly Creek Books logo" loading="lazy">
+              <div>
+                <h3 id="imprint-firefly">Firefly Creek Books</h3>
+                <p>Puzzle and picture books for kids.</p>
+              </div>
+            </div>
+            <div class="book-grid">
+              <!-- Book: Hen-Fish and Friends: Book 1: Camping at Pinecone Cove | $10.99 | B0HX6DFCJM -->
+              <article class="book-card">
+                <h4>Hen-Fish and Friends: Book 1: Camping at Pinecone Cove</h4>
+                <p class="book-price">$10.99</p>
+                <a class="button" href="https://www.amazon.com/dp/B0HX6DFCJM" target="_blank" rel="noopener">View on Amazon</a>
+              </article>
+              <!-- Book: Lake Life Logic Puzzles: for Smart Kids Ages 8-12 | $9.99 | B0HWZ19NFJ -->
+              <article class="book-card">
+                <h4>Lake Life Logic Puzzles: for Smart Kids Ages 8-12</h4>
+                <p class="book-price">$9.99</p>
+                <a class="button" href="https://www.amazon.com/dp/B0HWZ19NFJ" target="_blank" rel="noopener">View on Amazon</a>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+
       <section class="about" aria-labelledby="about-heading">
         <div class="wrap">
           <h2 id="about-heading">About</h2>

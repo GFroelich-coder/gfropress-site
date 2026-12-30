@@ -1,14 +1,17 @@
 /* G-Fro Press shared site styles */
 :root {
-  --bg: #ffffff;
-  --text: #1f2a44;
-  --accent: #d9822b;
-  --accent-hover: #d47c28;
-  --soft: #fff7ec;
-  --border: #e6e1d8;
+  --bg: #0f1420;
+  --section: #151c2b;
+  --card: #1a2233;
+  --header: #0b0f18;
+  --text: #e8ecf3;
+  --muted: #a9b3c7;
+  --accent: #e39b4a;
+  --accent-hover: #f0ae63;
+  --border: #2a3347;
   --radius: 12px;
-  --shadow: 0 4px 16px rgba(31, 42, 68, 0.08);
-  --shadow-hover: 0 8px 24px rgba(31, 42, 68, 0.12);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.45);
   --max: 960px;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -21,6 +24,7 @@
 
 html {
   font-size: 100%;
+  color-scheme: dark;
 }
 
 body {
@@ -42,21 +46,24 @@ svg {
 }
 
 a {
-  color: var(--text);
-  text-decoration-thickness: 2px;
+  color: var(--accent);
+  text-decoration: none;
   text-underline-offset: 0.15em;
 }
 
-a:hover {
-  color: var(--text);
+a:hover,
+a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 a:focus-visible,
 .card:focus-visible,
-.wordmark:focus-visible,
+.brand:focus-visible,
 .nav a:focus-visible,
 .button:focus-visible {
-  outline: 3px solid var(--text);
+  outline: 2px solid var(--accent-hover);
   outline-offset: 3px;
 }
 
@@ -79,15 +86,16 @@ a:focus-visible,
   z-index: 10;
   padding: 0.6rem 1rem;
   min-height: 44px;
-  background: var(--text);
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--bg);
   border-radius: var(--radius);
   text-decoration: none;
 }
 
 .skip-link:focus {
   top: 0.75rem;
-  color: #ffffff;
+  color: var(--bg);
+  text-decoration: none;
 }
 
 .site-header {
@@ -98,22 +106,37 @@ a:focus-visible,
   gap: 0.75rem 1.25rem;
   padding: 1rem 1.25rem;
   border-bottom: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--header);
 }
 
-.wordmark {
+.brand {
   display: inline-flex;
   align-items: center;
+  gap: 0.7rem;
   min-height: 44px;
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.2;
   color: var(--text);
   text-decoration: none;
 }
 
-.wordmark:hover {
+.brand:hover,
+.brand:focus-visible {
   color: var(--text);
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.wordmark {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  white-space: nowrap;
 }
 
 .wordmark-accent {
@@ -140,13 +163,15 @@ a:focus-visible,
   text-decoration: none;
 }
 
-.nav a:hover {
-  background: var(--soft);
+.nav a:hover,
+.nav a:focus-visible {
+  background: var(--section);
   color: var(--text);
+  text-decoration: none;
 }
 
 .nav a[aria-current="page"] {
-  background: var(--soft);
+  background: var(--section);
   box-shadow: inset 0 -3px 0 var(--accent);
 }
 
@@ -161,9 +186,17 @@ main {
 }
 
 .hero {
-  background: var(--soft);
+  background: var(--section);
   padding: 2.75rem 0 2.5rem;
   text-align: center;
+}
+
+.hero-logo {
+  display: block;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 1.15rem;
+  border-radius: 12px;
 }
 
 .hero h1 {
@@ -177,6 +210,7 @@ main {
   margin: 0 auto;
   max-width: 42rem;
   font-size: 1.15rem;
+  color: var(--muted);
 }
 
 .choices {
@@ -197,16 +231,18 @@ main {
   padding: 1.5rem 1.35rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--bg);
+  background: var(--card);
   box-shadow: var(--shadow);
   color: var(--text);
   text-decoration: none;
 }
 
-.card:hover {
+.card:hover,
+.card:focus-visible {
   color: var(--text);
   border-color: var(--accent);
   box-shadow: var(--shadow-hover);
+  text-decoration: none;
 }
 
 .card h2 {
@@ -217,6 +253,7 @@ main {
 
 .card p {
   margin: 0;
+  color: var(--muted);
 }
 
 .card-cta {
@@ -229,12 +266,88 @@ main {
   padding: 0.55rem 1.15rem;
   border-radius: var(--radius);
   background: var(--accent);
-  color: var(--text);
+  color: var(--bg);
   font-weight: 700;
 }
 
-.card:hover .card-cta {
+.card:hover .card-cta,
+.card:focus-visible .card-cta {
   background: var(--accent-hover);
+}
+
+.imprints {
+  padding: 0.5rem 0 2.5rem;
+}
+
+.imprints > .wrap > h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.5rem;
+}
+
+.imprint {
+  margin: 0 0 1.75rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--section);
+}
+
+.imprint-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.imprint-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.imprint h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.25rem;
+}
+
+.imprint-head p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.book-card h4 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.book-price {
+  margin: 0 0 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.book-card .button {
+  margin-top: auto;
 }
 
 .about {
@@ -250,17 +363,19 @@ main {
 .about p {
   margin: 0 auto;
   max-width: 40rem;
+  color: var(--muted);
 }
 
 .site-footer {
   padding: 1.25rem;
   border-top: 1px solid var(--border);
-  background: var(--soft);
+  background: var(--header);
   text-align: center;
 }
 
 .site-footer p {
   margin: 0.2rem 0;
+  color: var(--muted);
 }
 
 .site-footer a {
@@ -268,6 +383,7 @@ main {
   align-items: center;
   min-height: 44px;
   font-weight: 600;
+  color: var(--accent);
 }
 
 .not-found {
@@ -283,6 +399,7 @@ main {
 .not-found p {
   margin: 0 auto 1.5rem;
   max-width: 32rem;
+  color: var(--muted);
 }
 
 .button {
@@ -293,18 +410,21 @@ main {
   padding: 0.6rem 1.25rem;
   border-radius: var(--radius);
   background: var(--accent);
-  color: var(--text);
+  color: var(--bg);
   font-weight: 700;
   text-decoration: none;
 }
 
-.button:hover {
+.button:hover,
+.button:focus-visible {
   background: var(--accent-hover);
-  color: var(--text);
+  color: var(--bg);
+  text-decoration: none;
 }
 
 @media (min-width: 700px) {
-  .card-grid {
+  .card-grid,
+  .book-grid {
     grid-template-columns: 1fr 1fr;
   }
 
