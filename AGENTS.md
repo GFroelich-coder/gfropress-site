@@ -1,0 +1,38 @@
+# AGENTS.md: gfropress-site (gfropress.com)
+
+The G-Fro Press hub: brand home linking to the Books and Games sites, plus a compact "Our imprints" section with each imprint's medallion, books, covers, and Amazon links. It's static, hosted on GitHub Pages from `main` / root at https://gfropress.com.
+
+## Layout
+- `index.html`: hero (large G-Fro logo, tagline), Books and Games cards (to gfrobooks.com and gfrogames.com), Our imprints (book cards from one data list), About.
+- `404.html`, `assets/` (CSS, `gfro-logo-192.png`, imprint medallions `*-240.png`, `covers/*.jpg`).
+- Book cards: cover (about 100px wide, links to Amazon), title, price, and a "View on Amazon" button to `https://www.amazon.com/dp/<ASIN>`. Keep the book list identical to gfrobooks-site.
+
+## Book list (update both sites together)
+- Back Deck Books: Old Man on the Recliner Puzzles: Sudoku (B0HXD4XDCY, $12.99); Sudoku 2 (B0HXZ1SBT2, $12.99)
+- Firelight Press: Sunday Mass & Scripture Companion (B0HXZDMH4X, $12.99)
+- Firefly Creek Books: Hen-Fish and Friends: Book 1: Camping at Pinecone Cove (B0HX6DFCJM, $10.99); Lake Life Logic Puzzles: for Smart Kids Ages 8-12 (B0HWZ19NFJ, $9.99)
+Covers are the live Amazon covers resized to 320px JPG. Never invent books, prices, or ASINs; take them from the brief.
+
+## Known gotchas
+- Old Man Sudoku 2 and Sunday Mass covers get new medallion versions after KDP review (around Jan 2, 2027). Swap only when the brief supplies the files.
+## House rules (all G-Fro sites)
+- Family-friendly, wholesome, kid-safe. No politics, influencer culture, or edgy content.
+- Never put personal family names on the site (games' own Credits screens excepted). Never write "G-Fro Analytics, LLC" or "Froelich" in site copy. Brand is "G-Fro Press" (with a space).
+- Imprints: Back Deck Books (adult puzzles), Firelight Press (journals and logbooks), Firefly Creek Books (kids' puzzle and picture books).
+- PRs only: work on a new branch from the latest `main`, open one PR, never push to `main` or merge. The owner approves merges.
+- Do NOT add, edit, or delete the `CNAME` file. GitHub manages it from the Pages custom-domain setting. DNS (Cloudflare, gray cloud) is handled outside the repo.
+- Plain static HTML/CSS/JS. No bundler, no frameworks, and no new dependencies unless the brief names them.
+- Keep diffs small. Batch related fixes into one run. Stop-if-stuck: if the same step fails 2–3 times, stop and report what is blocked instead of retrying.
+
+## Look (shared dark theme)
+- Background #0F1420, section #151C2B, card #1A2233, border #2A3347, header/footer #0B0F18.
+- Text #E8ECF3, secondary #A9B3C7, accent #E39B4A (button text #0F1420, hover #F0AE63). Keep WCAG AA contrast (body text 4.5:1 or better).
+- Header: G-Fro logo (`assets/gfro-logo-192.png`, about 40px) plus the "G-Fro Press" wordmark. Nav: Home (gfropress.com), Books (gfrobooks.com), Games (gfrogames.com).
+- Footer: "© 2026 G-Fro Press" plus "Follow us on X: @GFroPress" (https://x.com/GFroPress).
+- Images: optimized, under ~60 KB each, with width/height set, `loading="lazy"` below the fold, and real alt text.
+
+## Checks before opening a PR
+- Serve locally: `python3 -m http.server 8000`, then open each changed page.
+- At 360px wide: no horizontal scroll and no overlapping text. Desktop at 1280px looks balanced.
+- No 404s in the browser console for assets. All external links use `target="_blank" rel="noopener"`.
+- Screenshots only when the layout is the point: at most 2 (desktop plus 360px).
