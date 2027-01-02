@@ -8,9 +8,9 @@ The G-Fro Press hub: brand home linking to the Books and Games sites, plus a com
 - Book cards: cover (about 100px wide, links to Amazon), title, price, and a "View on Amazon" button to `https://www.amazon.com/dp/<ASIN>`. Keep the book list identical to gfrobooks-site.
 
 ## Book list (update both sites together)
-- Back Deck Books: Old Man on the Recliner Puzzles: Sudoku (B0HXD4XDCY, $12.99); Sudoku 2 (B0HXZ1SBT2, $12.99)
-- Firelight Press: Sunday Mass & Scripture Companion (B0HXZDMH4X, $12.99)
-- Firefly Creek Books: Hen-Fish and Friends: Book 1: Camping at Pinecone Cove (B0HX6DFCJM, $10.99); Lake Life Logic Puzzles: for Smart Kids Ages 8-12 (B0HWZ19NFJ, $9.99)
+- Back Deck Books: Old Man on the Recliner Puzzles: Sudoku (B0HXD4XDCY, $10.99); Sudoku 2 (B0HXZ1SBT2, $10.99)
+- Firelight Press: Sunday Mass & Scripture Companion (B0HXZDMH4X, $10.99)
+- Firefly Creek Books: Hen-Fish and Friends: Book 1: Camping at Pinecone Cove (B0HX6DFCJM, $9.99); Lake Life Logic Puzzles: for Smart Kids Ages 8-12 (B0HWZ19NFJ, $9.99)
 Covers are the live Amazon covers resized to 320px JPG. Never invent books, prices, or ASINs; take them from the brief.
 
 ## Known gotchas
@@ -24,9 +24,11 @@ Covers are the live Amazon covers resized to 320px JPG. Never invent books, pric
 - Plain static HTML/CSS/JS. No bundler, no frameworks, and no new dependencies unless the brief names them.
 - Keep diffs small. Batch related fixes into one run. Stop-if-stuck: if the same step fails 2–3 times, stop and report what is blocked instead of retrying.
 
-## Look (shared dark theme)
-- Background #0F1420, section #151C2B, card #1A2233, border #2A3347, header/footer #0B0F18.
-- Text #E8ECF3, secondary #A9B3C7, accent #E39B4A (button text #0F1420, hover #F0AE63). Keep WCAG AA contrast (body text 4.5:1 or better).
+## Look (Cabin bookshelf palette)
+- Page background #F7F1E3, card/panel #FFFBF2, header/footer #EFE6D2, border #8A7560 (darkened from #D8CBB0 so UI borders meet 3:1).
+- Body text #3B2A1E, muted text #6B5442, headings and links #2F5233 (link hover #1F3A23, links underlined), maroon accent #7A2E2E used sparingly.
+- Primary button: background #7A4E2D, text #FFF8EC, hover background #5E3A20. Secondary button: 1px #7A4E2D border, text #7A4E2D, transparent background.
+- Focus ring: 2px #2F5233. Dark mode falls back to this light palette (`color-scheme: light`). Keep WCAG AA contrast (body text 4.5:1 or better; large text and UI 3:1 or better).
 - Header: G-Fro logo (`assets/gfro-logo-192.png`, about 40px) plus the "G-Fro Press" wordmark. Nav: Home (gfropress.com), Books (gfrobooks.com), Games (gfrogames.com).
 - Footer: "© 2026 G-Fro Press" plus "Follow us on X: @GFroPress" (https://x.com/GFroPress).
 - Images: optimized, under ~60 KB each, with width/height set, `loading="lazy"` below the fold, and real alt text.
